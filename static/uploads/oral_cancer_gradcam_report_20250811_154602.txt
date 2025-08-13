@@ -1,0 +1,37 @@
+AI ORAL CANCER ANALYSIS REPORT (Grad-CAM Enhanced)
+============================================================
+
+ANALYSIS SUMMARY
+--------------------
+Date: 2025-08-11 15:45:59
+Prediction: Cancer
+AI Confidence: 82.14%
+Processing Time: 0.26s
+Heatmap Method: Enhanced Grad-CAM
+
+GRAD-CAM ANALYSIS
+--------------------
+Grad-CAM (Gradient-weighted Class Activation Mapping) was used to
+visualize the regions of the image that were most important for
+the AI model's prediction. This provides interpretable insights
+into the model's decision-making process.
+
+PROBABILITY BREAKDOWN
+--------------------
+Non-Cancer: 17.86%
+Cancer: 82.14%
+
+TECHNICAL DETAILS
+--------------------
+Target Layer: Conv2d(320, 1280, kernel_size=(1, 1), stride=(1, 1), bias=False)
+Input Resolution: 224x224
+Color Channels: RGB
+Device: cuda:0
+
+MEDICAL DISCLAIMER
+--------------------
+This AI analysis with Grad-CAM visualization is for research and
+educational purposes only. The heatmap shows areas the AI model
+focused on, but should NOT replace professional medical diagnosis.
+ALWAYS consult qualified healthcare professionals for proper
+medical evaluation and treatment decisions.
