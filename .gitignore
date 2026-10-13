@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Gambar unggahan dan laporan PDF hasil analisis (bisa berisi data sensitif, jangan di-commit)
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Rahasia dan log
+.env
+*.env
+logs/

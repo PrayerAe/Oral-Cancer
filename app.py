@@ -533,7 +533,8 @@ def create_app():
     app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024
     app.config['UPLOAD_FOLDER'] = 'static/uploads'
     app.config['ALLOWED_EXTENSIONS'] = {'png', 'jpg', 'jpeg', 'gif'}
-    app.config['SECRET_KEY'] = 'your-secret-key-change-in-production'
+    # Set SECRET_KEY lewat variabel lingkungan untuk penggunaan selain pengembangan lokal
+    app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-only-key-change-in-production')
     app.config['MODEL_PATH'] = 'models/MobilenetV2_best_model_20250716.pth'
     
     os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
@@ -928,13 +929,18 @@ if __name__ == '__main__':
     logger.info(f"💊 Health Check: http://127.0.0.1:5000/health")
     logger.info("=" * 60)
     
+    # Default aman: hanya bisa diakses dari komputer sendiri, debugger mati.
+    # Untuk pengembangan: FLASK_DEBUG=1. Untuk akses dari jaringan: HOST=0.0.0.0 (jangan dengan debug aktif).
+    debug_mode = os.environ.get('FLASK_DEBUG', '0') == '1'
+    host = os.environ.get('HOST', '127.0.0.1')
+
     try:
         app.run(
-            debug=True, 
-            host='0.0.0.0', 
-            port=5000, 
+            debug=debug_mode,
+            host=host,
+            port=5000,
             threaded=True,
-            use_reloader=True
+            use_reloader=debug_mode
         )
     except KeyboardInterrupt:
         logger.info("🛑 Application stopped by user")

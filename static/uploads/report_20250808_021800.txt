@@ -1,9 +1,0 @@
-AI ORAL CANCER ANALYSIS REPORT
-========================================
-
-Date: 2025-08-08 02:17:52
-Prediction: Cancer
-Confidence: 59.51%
-
-DISCLAIMER: For research purposes only.
-Always consult healthcare professionals.
